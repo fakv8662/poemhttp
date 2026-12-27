@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Слушайте стихотворение, следя за сменой текста и изображений.">
+  <title>Стихотворение</title>
+  <link rel="stylesheet" href="/assets/css/app.css?v=3">
+  <script src="/assets/js/app.js?v=3" defer></script>
+</head>
+<body class="experience-page" data-page="reader" data-poem-id="{{ poem_id }}">
+  <main class="experience" id="experience">
+    <div class="experience-background" id="stage-backdrop" aria-hidden="true"></div>
+    <div class="experience-scrim" aria-hidden="true"></div>
+
+    <header class="experience-header">
+      <h1 class="experience-title" id="poem-title">Загружаем стихотворение…</h1>
+      <a class="experience-back" href="/">библиотека <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="experience-center" aria-live="polite">
+      <p class="experience-kicker" id="stage-kicker">текст</p>
+      <p class="experience-text" id="stage-text"></p>
+      <div class="quote-note" id="quote-note" hidden>
+        <p class="quote-preview" id="quote-preview"></p>
+        <button class="quote-open" id="quote-open" type="button">Читать полностью</button>
+      </div>
+      <div class="countdown" id="countdown" hidden>3</div>
+      <button class="listen-button" id="listen-button" type="button" disabled>
+        <span class="listen-button-icon" aria-hidden="true">▶</span>
+        <span id="listen-label">Загрузка записи</span>
+      </button>
+      <p class="experience-hint" id="experience-hint">Подготовка аудио</p>
+    </section>
+
+    <div class="experience-progress" id="experience-progress" aria-hidden="true"><span id="experience-progress-fill"></span></div>
+
+    <section class="bottom-player" id="bottom-player" aria-label="Аудиоплеер" hidden>
+      <div class="bottom-player-top">
+        <button class="round-control" id="play-button" type="button" aria-label="Пауза" disabled>
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zM15 5h4v14h-4z"></path></svg>
+        </button>
+        <div class="bottom-player-meta">
+          <div class="bottom-player-times"><span id="current-time">0:00</span><span class="bottom-player-separator">/</span><span id="duration">0:00</span></div>
+          <input class="bottom-progress" id="progress-range" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция воспроизведения" disabled>
+        </div>
+        <button class="words-button" id="words-button" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="words-button-icon" aria-hidden="true">☷</span>
+          <span>Все слова</span>
+        </button>
+      </div>
+      <div class="bottom-player-status" id="player-status">Подготовка аудио</div>
+    </section>
+
+    <div class="quote-overlay" id="quote-overlay" hidden>
+      <button class="quote-backdrop" id="quote-backdrop" type="button" aria-label="Закрыть цитату"></button>
+      <section class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quote-title">
+        <div class="quote-dialog-heading">
+          <p class="experience-kicker">ПРИМЕЧАНИЕ КО ФРАГМЕНТУ</p>
+          <button class="quote-close" id="quote-close" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <h2 class="quote-dialog-title" id="quote-title">Полный текст</h2>
+        <div class="quote-full" id="quote-full"></div>
+      </section>
+    </div>
+
+    <div class="words-overlay" id="words-overlay" hidden>
+      <button class="words-backdrop" id="words-backdrop" type="button" aria-label="Закрыть список слов"></button>
+      <section class="words-panel" role="dialog" aria-modal="true" aria-labelledby="words-title">
+        <div class="words-panel-heading">
+          <div><p class="experience-kicker">ТЕКСТ ПРОИЗВЕДЕНИЯ</p><h2 id="words-title">Все слова</h2></div>
+          <button class="words-close" id="words-close" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div class="words-list" id="parts-list"><p class="words-loading">Загрузка текста…</p></div>
+      </section>
+    </div>
+
+    <div class="reader-error-overlay" id="reader-error" hidden>
+      <div><p>Не получилось открыть стихотворение</p><span id="reader-error-message">Проверьте соединение с сервером.</span><a href="/">Вернуться в библиотеку ↗</a></div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+</body>
+</html>

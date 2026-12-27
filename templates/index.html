@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Коллекция стихотворений в тексте и аудио.">
+  <title>Стихотворения</title>
+  <link rel="stylesheet" href="/assets/css/app.css?v=3">
+  <script src="/assets/js/app.js?v=3" defer></script>
+</head>
+<body data-page="catalog">
+  <div class="site-shell">
+
+    <main>
+      <section class="catalog-intro">
+        <h1>Стихотворения,<br><em>аудирование стихов.</em></h1>
+        <p class="intro-copy">Сброник стихотворений, которые можно не только прочитать<br class="desktop-break"> Читайте или включайте аудирование.</p>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">БИБЛИОТЕКА</p>
+            <h2 id="catalog-heading">Все стишочки</h2>
+          </div>
+          <div class="catalog-count" id="poem-count">Загрузка…</div>
+        </div>
+
+        <label class="search-box" for="poem-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="poem-search" type="search" placeholder="Найти стихотворение" autocomplete="off">
+        </label>
+
+        <div class="poem-list" id="poem-list" aria-live="polite">
+          <div class="loading-row"><span class="loading-mark"></span> Загружаем библиотеку</div>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-mark">∅</span>
+          <p>Ничего не нашлось.</p>
+          <span>Попробуйте другое название.</span>
+        </div>
+        <div class="error-state" id="catalog-error" hidden>
+          <p>Не удалось загрузить библиотеку.</p>
+          <span id="catalog-error-message">Проверьте соединение с сервером.</span>
+          <button class="text-button" id="retry-catalog" type="button">Попробовать ещё раз <span>↗</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>ПР-104</span><span>xdXDxdxdXD.</span>
+      <a href="https://github.com/">github proj ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
